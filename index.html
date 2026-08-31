@@ -363,7 +363,7 @@ function diffStyle(feat,dL,dR,ds,irr,dmet){
   if(!mL||!mR) return {fillColor:'#ebebeb',fillOpacity:.4,weight:.5,color:'#bbb',dashArray:'3'};
   let delta;
   if(dmet==='dpct')     delta=mR.pct-mL.pct;
-  else if(dmet==='dha') delta=(mR.bad-mL.bad)*0.4;
+  else if(dmet==='dha') delta=(mR.bad-mL.bad);
   else                  delta=-(mR.avgEVI-mL.avgEVI)*100;
   return {fillColor:diffColor(delta),fillOpacity:.82,weight:.7,color:'#555',dashArray:null};
 }
@@ -434,7 +434,7 @@ function buildDiffLabels(map,ll,dL,dR,ds,irr,dmet){
     let vs='—',cls='nd';
     if(mLm&&mRm){
       if(dmet==='dpct'){const d=mRm.pct-mLm.pct;vs=(d>=0?'+':'')+d.toFixed(1)+'%';cls=d>5?'bad':d<-5?'ok':'nd';}
-      else if(dmet==='dha'){const d=(mRm.bad-mLm.bad)*0.4;vs=(d>=0?'+':'')+fmtHa(d);cls=d>0?'bad':d<0?'ok':'nd';}
+      else if(dmet==='dha'){const d=(mRm.bad-mLm.bad);vs=(d>=0?'+':'')+fmtHa(d);cls=d>0?'bad':d<0?'ok':'nd';}
       else{const d=mRm.avgEVI-mLm.avgEVI;vs=(d>=0?'+':'')+d.toFixed(2);cls=d<-0.05?'bad':d>0.05?'ok':'nd';}
     }
     const icon=L.divIcon({html:`<div class="mlbl"><span class="mn">${short}</span><span class="mv ${cls}">${vs}</span></div>`,className:'',iconSize:[0,0],iconAnchor:[0,0]});
